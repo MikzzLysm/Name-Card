@@ -1,0 +1,77 @@
+/* Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f4f4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card-wrapper {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.info {
+  padding: 20px;
+}
+
+.name {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.job {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #777;
+}
+
+.contact p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 4px 0;
+}
+
+/* Responsive */
+/* Ukuran lebih besar untuk PC / layar lebar */
+@media (min-width: 768px) {
+  .card {
+    width: 500px;
+    display: flex;
+    align-items: center;
+  }
+  .profile-photo, .info {
+    flex: 1;
+  }
+  .profile-photo img {
+    height: 100%;
+    object-fit: cover;
+  }
+  .info {
+    text-align: left;
+    padding: 30px;
+  }
+}

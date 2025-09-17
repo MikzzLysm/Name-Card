@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Nama Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card-wrapper">
+    <!-- Foto / Logo -->
+    <div class="photo">
+      <img src="profile.jpg" alt="Foto Profil">
+    </div>
+
+    <!-- Data Diri -->
+    <div class="info">
+      <h1 class="name">John Doe</h1>
+      <p class="job">UI/UX Designer</p>
+
+      <div class="contact">
+        <p><strong>📞 Telp:</strong> +62 812-3456-7890</p>
+        <p><strong>✉️ Email:</strong> john@example.com</p>
+        <p><strong>🏢 Perusahaan:</strong> PT SwitchOn Creative</p>
+        <p><strong>📍 Alamat:</strong> Jl. Merdeka No.123, Jakarta</p>
+      </div>
+
+      <div class="socials">
+        <a href="#">🌐 Website</a>
+        <a href="#">💼 LinkedIn</a>
+        <a href="#">📸 Instagram</a>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr">
+        <div id="qrcode"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

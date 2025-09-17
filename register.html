@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun | Switch On</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2 class="title">Buat Akun ✨</h2>
+      <p class="subtitle">Isi data di bawah untuk daftar</p>
+      
+      <form id="registerForm">
+        <div class="input-group">
+          <input type="email" id="regEmail" name="email" required>
+          <label for="regEmail">Gmail</label>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="regUsername" name="username" required>
+          <label for="regUsername">Username</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="regPassword" name="password" required>
+          <label for="regPassword">Password</label>
+        </div>
+
+        <button type="submit" class="btn">Daftar</button>
+      </form>
+      <p id="registerError" style="color:red; display:none; margin-top:10px;"></p>
+
+      <p class="register-text">Sudah punya akun? <a href="index.html">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("regEmail").value;
+      const username = document.getElementById("regUsername").value;
+      const password = document.getElementById("regPassword").value;
+
+      try {
+        const res = await fetch("http://localhost:3000/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, username, password })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("Registrasi sukses! Silakan login.");
+          window.location.href = "index.html"; // redirect ke login
+        } else {
+          alert("Gagal register: " + (data.message || "Unknown error"));
+          console.error("Error detail:", data);
+        }
+      } catch (err) {
+        alert("Gagal konek ke server");
+        console.error("Network/server error:", err);
+      }
+    });
+  </script>
+</body>
+</html>

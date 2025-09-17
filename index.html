@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Switch On</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2 class="title">Welcome Back 👋</h2>
+      <p class="subtitle">Masuk untuk melanjutkan</p>
+      
+      <form id="loginForm">
+        <div class="input-group">
+          <input type="text" id="username" name="username" required>
+          <label for="username">Username</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="password" name="password" required>
+          <label for="password">Password</label>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <p class="register-text">Belum punya akun? <a href="register.html">Daftar</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("http://localhost:3000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("Login sukses! Selamat datang, " + data.user.username);
+          window.location.href = "home.html"; // redirect ke halaman utama
+        } else {
+          alert(data.message);
+        }
+      } catch (err) {
+        alert("Gagal konek ke server");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
